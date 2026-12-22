@@ -1,0 +1,11 @@
+PUBLICAR NO RAILWAY
+1. Crie um repositório PRIVADO no GitHub e envie todos os arquivos desta pasta (a pasta "dados" não vai).
+2. No Railway: New Project > Deploy from GitHub repo > escolha o repositório.
+3. No serviço, aba Settings > Volumes > Add Volume, com Mount Path: /data
+4. Aba Variables, adicione:
+   SMILE_DADOS = /data
+   SETUP_TOKEN = (invente uma frase longa e secreta; só serve para criar o primeiro acesso)
+5. Aba Settings > Networking > Generate Domain. Abra o endereço https gerado.
+6. No primeiro acesso informe o código de instalação (SETUP_TOKEN), crie usuário e senha (8+ caracteres) e ANOTE o código de recuperação.
+Backups: automático diário (guarda os últimos 14) em /data/backups. Use também o botão "Fazer backup" e guarde o arquivo no computador toda semana.
+Nunca coloque o certificado digital ou senhas dentro do GitHub.

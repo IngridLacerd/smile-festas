@@ -1,0 +1,20 @@
+COMO USAR NO WINDOWS
+1. Instale o Node.js 24 LTS (nodejs.org).
+2. Extraia o zip e dê dois cliques em iniciar.bat (deixe a janela preta aberta).
+3. No navegador: http://localhost:3000 (atualize a página se abrir antes do servidor).
+No primeiro acesso crie usuário e senha e anote o código de recuperação.
+Ordem de uso: matérias-primas, produtos, ficha técnica, produção, vendas.
+
+DADOS E BACKUP
+Banco em dados\smile.db. Há backup automático ao iniciar o sistema (um por dia) em dados\backups,
+e o botão "Fazer backup". Guarde cópias em pendrive ou nuvem.
+Restaurar: feche o sistema, apague smile.db-journal se existir e substitua smile.db pelo backup.
+
+APLICATIVO (ELECTRON), depois
+npm install --save-dev electron
+npm run app
+No aplicativo os dados ficam na pasta do usuário do Windows; copie seu smile.db para lá.
+
+AINDA NÃO INCLUÍDO
+NF-e, fotos dos produtos, relatórios em Excel/PDF, tela de configurações da empresa,
+compras com vários itens, restauração pela tela, comprovante impresso, instalador .exe.

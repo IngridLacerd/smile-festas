@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smile Festas</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1176bc;--amarelo:#fdb913;--rosa:#c4087f;--verde:#6cbe2d;--fundo:#f3bec3}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:#17344a;font:15px Nunito,Segoe UI,sans-serif}
+h1,h2{font-family:'Baloo 2',Segoe UI,sans-serif;color:var(--azul)}
+#app{display:flex;min-height:100vh}nav{width:210px;background:var(--azul);padding:14px;flex:none}nav img,.login img{width:100%;border-radius:18px}
+nav button{display:block;width:100%;text-align:left;background:none;color:#fff;margin:2px 0}nav button.on{background:var(--amarelo);color:#17344a}
+main{flex:1;padding:24px;overflow:auto}
+button{font:700 14px Nunito,sans-serif;border:0;border-radius:10px;padding:9px 14px;background:var(--rosa);color:#fff;cursor:pointer}
+input,select{font:inherit;padding:8px;border:2px solid #cfe0ec;border-radius:8px;width:100%}
+form,.filtro{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:#fff;padding:16px;border-radius:16px;margin-bottom:16px;align-items:end}
+.tab{overflow-x:auto;background:#fff;border-radius:16px;margin-bottom:16px}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid #e8eef3}th{color:var(--azul)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card{background:#fff;border-radius:16px;padding:14px;border-top:7px solid var(--amarelo)}.card:nth-child(4n+2){border-color:var(--rosa)}.card:nth-child(4n+3){border-color:var(--verde)}.card:nth-child(4n){border-color:var(--azul)}.card b{display:block;font:700 28px 'Baloo 2',sans-serif}
+.login{max-width:340px;margin:30px auto;padding:16px}.login form{grid-template-columns:1fr}
+.barra{background:var(--verde);height:16px;border-radius:8px}#aviso{position:fixed;right:16px;bottom:16px;background:#17344a;color:#fff;padding:14px;border-radius:12px;max-width:340px}#aviso:empty{display:none}
+@media(max-width:700px){#app{display:block}nav{width:100%}}
+#doc{display:none}@media print{#root,#aviso{display:none!important}#doc{display:block;background:#fff}#doc img{width:150px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:700px){nav{display:flex;flex-wrap:wrap;gap:4px}nav img{width:90px}nav button{width:auto}main{padding:10px}}
+
+:root{--sombra:0 6px 20px rgba(17,118,188,.12)}
+nav{background:linear-gradient(180deg,#1176bc,#0d5d96);width:230px;position:sticky;top:0;height:100vh;overflow:auto;padding:16px 12px;box-shadow:4px 0 18px rgba(0,0,0,.12)}
+nav img{border-radius:20px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+nav button{padding:10px 12px;margin:3px 0;border-radius:12px;font-weight:600;transition:.15s}
+nav button:hover{background:rgba(255,255,255,.18)}nav button.on{background:var(--amarelo);color:#17344a;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+main{padding:28px 32px;max-width:1300px}main h1{margin:0 0 18px;font-size:30px}h2{font-size:20px;margin:26px 0 10px}
+form,.filtro,.tab,.card{box-shadow:var(--sombra)}form,.filtro{border-radius:18px;padding:18px}
+label{display:block;font-size:12px;font-weight:700;color:#4b6b82}input,select{margin-top:4px;background:#fbfdff}
+input:focus,select:focus{outline:0;border-color:var(--azul);box-shadow:0 0 0 3px rgba(17,118,188,.18)}
+button{transition:.15s}button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+td button{padding:5px 11px;font-size:12px;background:var(--azul);margin:1px}td button[data-n],td button[data-c]{background:#e0527a}
+td,th{padding:11px 14px}th{background:#eaf4fb;font-size:12px;text-transform:uppercase;letter-spacing:.04em}tr:hover td{background:#fff7fb}
+.card{border-radius:18px;transition:.15s}.card:hover{transform:translateY(-2px)}.card b{font-size:30px;color:#17344a}
+.login{background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(17,118,188,.25);padding:26px;max-width:380px;margin:6vh auto}.login form{box-shadow:none;padding:0}.login img{width:100%}
+body:has(.login){background:linear-gradient(135deg,#f3bec3,#ffe9a8 55%,#bfe3f8)}
+#aviso{border-left:6px solid var(--amarelo);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:800px){nav{position:static;height:auto;width:100%;display:flex;flex-wrap:wrap;gap:4px}nav img{width:80px;margin:0}nav button{width:auto}main{padding:12px}}
+</style><body><div id="root"></div><div id="doc"></div><div id="aviso" role="status"></div><script src="jspdf.min.js"></script><script src="app.js"></script>
