@@ -9,3 +9,9 @@ PUBLICAR NO RAILWAY
 6. No primeiro acesso informe o código de instalação (SETUP_TOKEN), crie usuário e senha (8+ caracteres) e ANOTE o código de recuperação.
 Backups: automático diário (guarda os últimos 14) em /data/backups. Use também o botão "Fazer backup" e guarde o arquivo no computador toda semana.
 Nunca coloque o certificado digital ou senhas dentro do GitHub.
+
+NOTAS FISCAIS (Focus NFe)
+Variáveis no Railway: FOCUS_TOKEN = token da empresa na Focus NFe.
+FOCUS_AMBIENTE = producao  (sem essa variável, o sistema usa HOMOLOGAÇÃO, que é só teste).
+O certificado A1 e o CSC da NFC-e são cadastrados no painel da Focus NFe, nunca aqui.
+Antes de emitir: preencha a tela Empresa e, em cada produto, NCM, CFOP, CSOSN, origem e PIS/COFINS (CST), conforme o contador.
