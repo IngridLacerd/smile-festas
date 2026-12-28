@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogo - Smile Festas</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1176bc;--amarelo:#fdb913;--rosa:#c4087f;--fundo:#f3bec3}*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);font:15px Nunito,Segoe UI,sans-serif;color:#17344a;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{width:100%;padding:12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}header img{height:64px;border-radius:14px}
+input,button,textarea{font:inherit}#q{padding:10px 16px;border:2px solid #fff;border-radius:22px;width:min(340px,90vw)}
+.btn,nav button{border:0;border-radius:18px;padding:8px 14px;background:var(--azul);color:#fff;font-weight:700;cursor:pointer}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:4px 10px}nav button.on{background:var(--rosa)}
+#livro{position:relative;width:min(94vw,560px);height:min(72vh,700px);perspective:1800px;margin:10px 0}
+.pg{position:absolute;inset:0;background:#fffdf8;border-radius:6px 18px 18px 6px;box-shadow:0 10px 30px rgba(0,0,0,.25),inset 8px 0 14px -8px rgba(0,0,0,.35);transform-origin:left center;transition:transform .9s cubic-bezier(.5,.05,.3,1);backface-visibility:hidden;overflow:auto;padding:18px}
+.pg.v{transform:rotateY(-170deg);pointer-events:none}.capa{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#fdb913,#ffd96b)}.capa img{width:72%;border-radius:20px}
+h2,h1{font-family:'Baloo 2',sans-serif;color:var(--rosa);margin:0 0 10px}.n{text-align:center;color:#9a7b86;font-size:12px;margin-top:8px}
+.item{display:flex;gap:12px;border-bottom:1px dashed #e6c9a8;padding:10px 0}.item>img{width:104px;height:104px;object-fit:cover;border-radius:12px;flex:none;background:#f1e6dc}.item b{color:var(--azul);font-size:16px}
+.var{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:5px 0;font-size:13px}.var code{background:#fde8f2;padding:2px 6px;border-radius:6px}.var .sw{width:34px;height:34px;border-radius:8px;object-fit:cover}.var input,.f input,.f textarea{padding:6px;border:2px solid #cfe0ec;border-radius:8px}.var input{width:62px}
+#ctl{display:flex;gap:14px;align-items:center;margin-bottom:90px}#res{width:min(94vw,560px);background:#fffdf8;border-radius:18px;padding:16px;margin:10px 0 90px;display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.15);z-index:99}
+#mod{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100}#mod>div{background:#fff;border-radius:18px;padding:18px;width:min(94vw,460px);max-height:90vh;overflow:auto}
+.f{display:grid;gap:8px;margin-top:10px}.f input,.f textarea{width:100%}.lin{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #eee;font-size:13px}
+</style><body>
+<header><img src="logo.png" alt="Smile Festas"><input id="q" placeholder="Pesquisar por nome, cor ou código" aria-label="Pesquisar"></header>
+<nav id="tabs"></nav><div id="livro"></div><div id="res"></div>
+<div id="ctl"><button class="btn" id="ant">&lsaquo; Anterior</button><button class="btn" id="prox">Próxima &rsaquo;</button></div>
+<div id="bar"><span>Meu pedido: <b id="n">0</b> itens</span><button class="btn" id="ver" style="background:var(--rosa)">Ver pedido</button></div>
+<div id="mod"><div id="mc"></div></div>
+<script>
+const $=s=>document.querySelector(s),e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=v=>(+v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let D=[],cart={},atual=0,total=0,ini={};const vars={};
+fetch('/api/publico/catalogo').then(r=>r.json()).then(d=>{D=d;d.forEach(i=>i.vars.forEach(v=>vars[v.codigo]={...v,nome:i.nome}));monta()});
+const card=i=>`<div class="item"><img src="${i.foto||'logo.png'}" loading="lazy" alt="${e(i.nome)}"><div><b>${e(i.nome)}</b><div>${e(i.descricao)}</div>${i.vars.map(v=>`<div class="var">${v.foto?`<img class="sw" src="${v.foto}" alt="">`:''}<code>${e(v.codigo)}</code> ${e(v.cor)} - ${v.preco?R(v.preco):'a combinar'} <input type="number" min="0" max="9999" value="${cart[v.codigo]||0}" data-c="${e(v.codigo)}" aria-label="Quantidade ${e(v.cor)}"></div>`).join('')}</div></div>`;
+function monta(){const cats=[...new Set(D.map(i=>i.categoria))],pg=[`<div class="capa"><img src="logo.png" alt=""><h1>Catálogo</h1><p>Escolha os itens, informe as quantidades e envie o seu pedido.</p></div>`];ini={};
+ for(const c of cats){ini[c]=pg.length;const l=D.filter(i=>i.categoria===c);for(let k=0;k<l.length;k+=3)pg.push(`<h2>${e(c)}</h2>${l.slice(k,k+3).map(card).join('')}<div class="n">Página ${pg.length+1}</div>`)}
+ total=pg.length;atual=Math.min(atual,total-1);$('#livro').innerHTML=pg.map((h,i)=>`<section class="pg ${i<atual?'v':''} ${i?'':'capa'}" style="z-index:${total-i}">${h}</section>`).join('');
+ $('#tabs').innerHTML=cats.map(c=>`<button data-p="${ini[c]}">${e(c)}</button>`).join('');tabs()}
+function ir(n){atual=Math.max(0,Math.min(total-1,n));document.querySelectorAll('.pg').forEach((p,i)=>p.classList.toggle('v',i<atual));tabs()}
+function tabs(){document.querySelectorAll('#tabs button').forEach(b=>{const p=+b.dataset.p,prox=Object.values(ini).filter(x=>x>p)[0]??total;b.classList.toggle('on',atual>=p&&atual<prox);b.onclick=()=>ir(p)})}
+$('#ant').onclick=()=>ir(atual-1);$('#prox').onclick=()=>ir(atual+1);
+$('#q').oninput=ev=>{const t=norm(ev.target.value).trim();$('#livro').style.display=$('#ctl').style.display=$('#tabs').style.display=t?'none':'';$('#res').style.display=t?'block':'none';
+ if(t)$('#res').innerHTML=D.filter(i=>norm([i.nome,i.descricao,i.categoria,...i.vars.flatMap(v=>[v.cor,v.codigo])].join(' ')).includes(t)).map(card).join('')||'<p>Nada encontrado.</p>';else monta()};
+document.addEventListener('input',ev=>{const c=ev.target.dataset?.c;if(c){const q=Math.max(0,Math.min(9999,Math.floor(+ev.target.value||0)));q?cart[c]=q:delete cart[c];cnt()}});
+const cnt=()=>$('#n').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+$('#ver').onclick=()=>{const l=Object.entries(cart),s=l.reduce((a,[c,q])=>a+q*(vars[c].preco||0),0);$('#mod').style.display='flex';
+ $('#mc').innerHTML=`<h2>Meu pedido</h2>${l.map(([c,q])=>`<div class="lin"><span>${q} x ${e(vars[c].nome)} - ${e(vars[c].cor)} (${e(c)})</span><button data-x="${e(c)}">Remover</button></div>`).join('')||'<p>Nenhum item escolhido.</p>'}<p><b>Total estimado: ${R(s)}</b></p><form class="f" id="fp"><input name="cliente" placeholder="Seu nome" required><input name="whatsapp" placeholder="Seu WhatsApp com DDD" required><textarea name="obs" placeholder="Observações (opcional)"></textarea><button class="btn" ${l.length?'':'disabled'}>Enviar pedido</button></form><button class="btn" id="fx" style="background:#888;margin-top:8px">Fechar</button>`;
+ $('#fx').onclick=()=>$('#mod').style.display='none';document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.x];cnt();monta();$('#ver').click()});
+ $('#fp').onsubmit=async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target)),b=ev.target.querySelector('button');b.disabled=true;
+  const r=await fetch('/api/publico/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,itens:l.map(([codigo,qtd])=>({codigo,qtd}))})}),j=await r.json();
+  if(!r.ok){alert(j.erro||'Erro ao enviar');b.disabled=false;return}cart={};cnt();monta();$('#mc').innerHTML=`<h2>Pedido enviado!</h2><p>Seu pedido nº ${j.id} foi enviado. Em breve entraremos em contato pelo WhatsApp.</p><button class="btn" id="fx">Fechar</button>`;$('#fx').onclick=()=>$('#mod').style.display='none'}};
+</script>
